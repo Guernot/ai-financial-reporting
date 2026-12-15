@@ -1,0 +1,5 @@
+id,unit,account,actual_minus_budget,variance_pct,direction,reason,currency
+flag_consumer_revenue,consumer,revenue,-461280.00,-13.98,unfavorable,absolute and relative thresholds met,EUR
+flag_consumer_cogs,consumer,cogs,-153996.00,-8.05,favorable,absolute and relative thresholds met,EUR
+flag_enterprise_revenue,enterprise,revenue,144480.00,6.02,favorable,absolute and relative thresholds met,EUR
+flag_consumer_opex,consumer,opex,59400.00,8.00,unfavorable,absolute and relative thresholds met,EUR

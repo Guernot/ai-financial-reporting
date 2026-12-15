@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local reports and non-public input data
+/out/
+/private_data/
+/.env
+/.env.*
+/.report-*

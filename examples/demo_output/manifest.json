@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-06",
+  "input_sha256": "572a63d32edcdd3ed75aca59701f0056d74f4b51f017c5ce1c43647cdf21c993",
+  "commentary_mode": "offline_rules",
+  "files": {
+    "dashboard.html": {
+      "sha256": "2bf562d505ad12f220df3a9336ea42d158901f52df72bc143d024e11af15a55a",
+      "bytes": 11290
+    },
+    "metrics.csv": {
+      "sha256": "5f6b7ef9e80fa05fdcf233bf4431ae5c1df583a741dc5f7fc3fba293c9deba56",
+      "bytes": 13303
+    },
+    "report.json": {
+      "sha256": "e5b68946cccba10b6da32e88dd1f34d84abc8eb2b49d03e0f39d81f381942166",
+      "bytes": 44956
+    },
+    "summary.md": {
+      "sha256": "be7571e442712a8215290318021c85e2b7cf11bfd5a5dfe205eea9ff5c9c4497",
+      "bytes": 4360
+    },
+    "variance_flags.csv": {
+      "sha256": "bea04707aec52a4c9511129fdddbc0789d658790975c189f582a2149646ec063",
+      "bytes": 495
+    }
+  }
+}
