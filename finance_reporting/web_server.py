@@ -107,9 +107,11 @@ class ReviewHandler(BaseHTTPRequestHandler):
             content=content.replace("connect-src 'none'","connect-src 'self'",1)
             content=content.replace("<title>","<meta name=\"financial-ai-local\" content=\"enabled\">\n<title>",1)
             return self._send(200,"text/html; charset=utf-8",content.encode("utf-8"))
-        if self.path not in MIMES:
+        # Only versioned static assets may have this exact cache-busting query.
+        path = self.path.removesuffix("?v=20261220-ai1")
+        if path not in MIMES:
             return self._reject(404,"Not found.")
-        return self._send(200,MIMES[self.path],(WEB_DIR/self.path[1:]).read_bytes())
+        return self._send(200,MIMES[path],(WEB_DIR/path[1:]).read_bytes())
 
     def do_POST(self):
         if not self._host_ok():

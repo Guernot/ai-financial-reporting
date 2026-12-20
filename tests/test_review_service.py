@@ -125,6 +125,12 @@ class TestLocalReviewEndpoint(unittest.TestCase):
         self.assertNotIn(b"fake-test-key",body)
     def test_serves_only_allowlisted_assets(self):
         self.assertEqual(self.req("GET","/review.js")[0],200)
+        for asset in ("app.js", "styles.css"):
+            status, body, _ = self.req("GET", "/" + asset + "?v=20261220-ai1")
+            self.assertEqual(status, 200)
+            self.assertEqual(body, self.req("GET", "/" + asset)[1])
+        self.assertEqual(self.req("GET", "/.env?v=20261220-ai1")[0], 404)
+        self.assertEqual(self.req("GET", "/app.js?other=1")[0], 404)
         for path in ("/../finance_reporting/narrative.py","/finance_reporting/narrative.py","/.env","/README.md","/package.json"):
             self.assertEqual(self.req("GET",path)[0],404)
     def test_valid_request_gated_and_returns_ids_only(self):
