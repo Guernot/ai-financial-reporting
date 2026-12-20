@@ -1,6 +1,6 @@
 // Revenue operations engine: bookings (not recognised revenue), exact minor units.
 import {parseCSV,minorUnits,percent} from './engine.js';
-export const STAGES=['prospecting','qualification','discovery','proposal','negotiation','contracting','closed_won','closed_lost'];
+export const STAGES=['discovery','qualification','proposal','negotiation','closed_won','closed_lost'];
 export const CATEGORIES=['pipeline','upside','commit','omitted','closed'];
 export const TYPES=['new_business','renewal','expansion'];
 export const SNAPSHOT_COLUMNS=['snapshot_date','opportunity_id','account','owner','region','segment','deal_type','stage','forecast_category','probability_pct','amount','currency','expected_close_date','created_date','last_activity_date','actual_close_date'];
@@ -36,7 +36,9 @@ export function loadCRM(snapshotSource,targetSource,{synthetic=false}={}){
  const snapshots=new Map(), targets=new Map(), dimensions=new Map(), currencies=new Set();let year=null;
  for(const [i,r] of readTable(snapshotSource,SNAPSHOT_COLUMNS,50000).entries()){
   try{
-   const [date,id,account,owner,region,segment,type,stage,category,probabilityRaw,amountRaw,currency,expected,created,activity,actual]=r;
+   const [date,id,account,owner,region,segment,type,rawStage,category,probabilityRaw,amountRaw,currency,expected,created,activity,actual]=r;
+   // Preserve old V4 imports while canonicalising to the shorter pipeline.
+   const stage=rawStage==='prospecting'?'discovery':rawStage==='contracting'?'negotiation':rawStage;
    day(date);day(expected);day(created);day(activity);
    if(year===null)year=date.slice(0,4);
    if(date.slice(0,4)!==year||expected.slice(0,4)!==year)fail('Snapshot and expected closing must be in one planning year.');
