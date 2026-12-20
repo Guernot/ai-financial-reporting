@@ -16,7 +16,7 @@
     <label class="upload" for="file"><strong>Import financial data</strong><span>CSV or Excel (.xlsx)</span><span class="file-button">Choose file</span></label><input id="file" type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="visually-hidden">
     <button class="secondary wide" id="reset-demo">Use demo dataset</button>
     <p class="templates">Download template: <a href="./demo-financials.csv" download>CSV</a> <span>·</span> <a href="./demo-financials.xlsx" download>Excel</a></p>
-    <p class="privacy"><span class="lock" aria-hidden="true">●</span> Your imports stay in your browser. No uploads or API calls.</p>
+    <p class="privacy"><span class="lock" aria-hidden="true">●</span> Imports stay in your browser. AI mode sends selected aggregates only with your consent.</p>
     <div id="import-status" class="message" aria-live="polite" role="status" hidden></div>
   </section>
   <section class="side-section"><h2>Reporting scope</h2>
@@ -38,6 +38,25 @@
   <div id="fatal" class="message error" role="alert" hidden></div>
   <div id="report" hidden>
     <section class="kpi-grid" id="kpis" aria-label="Key financial indicators"></section>
+    <section class="panel review" id="management-review">
+      <div class="section-head"><div><h2>Executive summary</h2><p class="subtle">Calculated evidence and prioritized management review</p></div><span class="offline-tag" id="review-mode">Offline rules</span></div>
+      <ul id="review-summary" class="review-summary"></ul>
+      <div class="ai-settings">
+        <div id="ai-unavailable"><strong>AI-assisted review</strong><p class="help" id="ai-unavailable-text">The public demo runs without external calls. Live OpenAI review is available in the local server mode.</p><a class="ai-doc-link" href="https://github.com/Guernot/ai-financial-reporting/blob/main/docs/ai-review.md">Set up the live AI reviewer ↗</a></div>
+        <div id="ai-controls" hidden>
+          <strong>Generate AI-assisted review</strong>
+          <p id="ai-description" class="help"></p>
+          <details><summary>Inspect the aggregate data before sending</summary><pre id="ai-preview" class="payload-preview"></pre></details>
+          <label class="consent"><input type="checkbox" id="ai-consent"><span>I authorize this transfer of selected aggregates to OpenAI. I am authorized to share the data, and understand API charges may apply.</span></label>
+          <button id="ai-generate" class="primary" disabled>Generate AI review</button>
+          <p class="help">Each request needs consent. Changing scope discards the previous AI result.</p>
+        </div>
+        <div id="ai-status" class="message" role="status" aria-live="polite" hidden></div>
+      </div>
+      <h3 class="review-title" id="review-title">Review priorities · offline rules</h3>
+      <p class="subtle">Suggested investigations, not established causes. The model cannot alter computed figures.</p>
+      <div id="commentary"></div>
+    </section>
     <section class="panel"><div class="section-head"><div><h2>Monthly revenue</h2><p id="chart-subtitle" class="subtle"></p></div><div class="legend"><span><i class="swatch actual"></i>Actual</span><span><i class="swatch ref"></i><span id="chart-reference">Budget</span></span></div></div><div class="chart-wrap"><div id="monthly-chart" class="monthly-chart" aria-label="Monthly revenue comparison"></div></div><details class="chart-details"><summary>View monthly values</summary><div class="table-wrap" id="monthly-table"></div></details></section>
     <div class="two-col">
       <section class="panel"><div class="section-head"><div><h2>YTD operating statement</h2><p class="subtle" id="pnl-subtitle"></p></div></div><div id="pnl" class="table-wrap"></div></section>
@@ -46,10 +65,10 @@
     <section class="panel"><div class="section-head"><div><h2>Business-unit performance</h2><p class="subtle">Year-to-date, selected comparison</p></div></div><div class="table-wrap" id="units-table"></div></section>
     <section class="panel"><div class="section-head"><div><h2>Full-year latest estimate</h2><p class="subtle">Closed-month actuals + supplied forecast for remaining months</p></div></div><div class="table-wrap" id="forecast"></div></section>
     <section class="panel"><div class="section-head"><div><h2>Material variances</h2><p class="subtle" id="flag-subtitle"></p></div><span class="count-tag" id="flag-count"></span></div><div class="table-wrap" id="flags"></div></section>
-    <section class="panel review"><div class="section-head"><div><h2>Management review</h2><p class="subtle">Deterministic commentary · review questions, not proven causes</p></div><span class="offline-tag">Offline rules</span></div><div id="commentary"></div></section>
+
     <footer id="provenance"></footer>
   </div>
 </main>
 </div>
-<noscript>This dashboard needs JavaScript for local financial calculations. No server processing is required.</noscript>
+<noscript>This dashboard needs JavaScript for local financial calculations. No server processing is required for the offline report.</noscript>
 </body></html>
