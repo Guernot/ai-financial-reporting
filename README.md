@@ -8,7 +8,9 @@ A portfolio project by Guernot Exantus, demonstrating how a monthly finance or r
 
 ![Synthetic year-to-date revenue and operating-profit variance preview](examples/variance-preview.png)
 
-**[View the live financial dashboard](https://guernot.github.io/ai-financial-reporting/)** — public synthetic demo, no installation required.
+**[Open the interactive financial reporting application](https://guernot.github.io/ai-financial-reporting/)** — synthetic demo, no installation required.
+
+Import CSV or Excel (.xlsx) locally, select the reporting month, business unit and comparison scenario, configure materiality thresholds, and export the scoped report as CSV, JSON or HTML. The browser performs all calculations; imported files are not sent to a server. See the [web application documentation](docs/web-application.md) for input restrictions, testing and local execution.
 
 ## Business case
 
@@ -120,6 +122,8 @@ examples/            reproducible report pack and visual preview
 docs/                data contract and methodology
 tests/               unit and integration tests
 tools/               synthetic data and chart generators
+web/                 browser application and fictional templates
+tests_web/           JavaScript tests and Python parity checks
 ```
 
 ## Scope and next steps

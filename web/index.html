@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'">
+<title>Financial Reporting | Guernot Exantus</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><div><strong>Financial Reporting</strong><span>FP&A workspace</span></div></div><a class="repo-link" href="https://github.com/Guernot/ai-financial-reporting">GitHub repository <span aria-hidden="true">↗</span></a></header>
+<div class="workspace">
+<aside class="sidebar" aria-label="Report settings">
+  <section class="side-section"><h2>Data source</h2><div class="source-card"><span class="source-dot"></span><div><strong id="source-name">Loading demo…</strong><small id="source-detail">Synthetic example</small></div></div>
+    <label class="upload" for="file"><strong>Import financial data</strong><span>CSV or Excel (.xlsx)</span><span class="file-button">Choose file</span></label><input id="file" type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="visually-hidden">
+    <button class="secondary wide" id="reset-demo">Use demo dataset</button>
+    <p class="templates">Download template: <a href="./demo-financials.csv" download>CSV</a> <span>·</span> <a href="./demo-financials.xlsx" download>Excel</a></p>
+    <p class="privacy"><span class="lock" aria-hidden="true">●</span> Your imports stay in your browser. No uploads or API calls.</p>
+    <div id="import-status" class="message" aria-live="polite" role="status" hidden></div>
+  </section>
+  <section class="side-section"><h2>Reporting scope</h2>
+    <label for="period">Reporting month</label><select id="period"></select>
+    <label for="unit">Business unit</label><select id="unit"></select>
+    <label for="reference">Compare against</label><select id="reference"><option value="budget">Budget</option><option value="forecast">Forecast</option><option value="prior_year">Prior year</option></select>
+  </section>
+  <section class="side-section"><h2>Materiality</h2>
+    <label for="absolute">Absolute variance (<span id="threshold-currency">EUR</span>)</label><input id="absolute" inputmode="decimal" value="25000" autocomplete="off">
+    <label for="relative">Relative variance (%)</label><input id="relative" inputmode="decimal" value="5" autocomplete="off">
+    <button id="apply-threshold" class="primary wide">Apply thresholds</button>
+    <p class="help">Flags require both thresholds, except when the reference is zero.</p>
+    <p class="message error" id="threshold-error" role="alert" hidden></p>
+  </section>
+  <section class="side-section export-section"><h2>Export current report</h2><div class="exports"><button class="secondary" id="export-csv">CSV</button><button class="secondary" id="export-json">JSON</button><button class="secondary" id="export-html">HTML</button></div><p class="help">Exports use the selected period, unit and comparison.</p></section>
+</aside>
+<main id="main">
+  <div class="main-heading"><div><div id="report-context" class="context">Financial performance</div><h1>Management reporting</h1><p id="report-scope" class="muted">Loading data…</p></div><div id="data-badge" class="data-badge demo">Synthetic dataset</div></div>
+  <div id="fatal" class="message error" role="alert" hidden></div>
+  <div id="report" hidden>
+    <section class="kpi-grid" id="kpis" aria-label="Key financial indicators"></section>
+    <section class="panel"><div class="section-head"><div><h2>Monthly revenue</h2><p id="chart-subtitle" class="subtle"></p></div><div class="legend"><span><i class="swatch actual"></i>Actual</span><span><i class="swatch ref"></i><span id="chart-reference">Budget</span></span></div></div><div class="chart-wrap"><div id="monthly-chart" class="monthly-chart" aria-label="Monthly revenue comparison"></div></div><details class="chart-details"><summary>View monthly values</summary><div class="table-wrap" id="monthly-table"></div></details></section>
+    <div class="two-col">
+      <section class="panel"><div class="section-head"><div><h2>YTD operating statement</h2><p class="subtle" id="pnl-subtitle"></p></div></div><div id="pnl" class="table-wrap"></div></section>
+      <section class="panel"><div class="section-head"><div><h2>Operating profit bridge</h2><p class="subtle" id="bridge-subtitle"></p></div><span class="check-tag" id="reconciled">Reconciled</span></div><div id="bridge" class="bridge"></div><div id="bridge-total" class="bridge-total"></div></section>
+    </div>
+    <section class="panel"><div class="section-head"><div><h2>Business-unit performance</h2><p class="subtle">Year-to-date, selected comparison</p></div></div><div class="table-wrap" id="units-table"></div></section>
+    <section class="panel"><div class="section-head"><div><h2>Full-year latest estimate</h2><p class="subtle">Closed-month actuals + supplied forecast for remaining months</p></div></div><div class="table-wrap" id="forecast"></div></section>
+    <section class="panel"><div class="section-head"><div><h2>Material variances</h2><p class="subtle" id="flag-subtitle"></p></div><span class="count-tag" id="flag-count"></span></div><div class="table-wrap" id="flags"></div></section>
+    <section class="panel review"><div class="section-head"><div><h2>Management review</h2><p class="subtle">Deterministic commentary · review questions, not proven causes</p></div><span class="offline-tag">Offline rules</span></div><div id="commentary"></div></section>
+    <footer id="provenance"></footer>
+  </div>
+</main>
+</div>
+<noscript>This dashboard needs JavaScript for local financial calculations. No server processing is required.</noscript>
+</body></html>
