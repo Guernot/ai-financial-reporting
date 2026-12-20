@@ -69,7 +69,7 @@ test('exports preserve scope, bookings attribution, currency and safe text',()=>
 });
 test('synthetic demo is independently generated, reloadable and every scope bridge reconciles',()=>{
  const a=demoData(),b=demoData();assert.equal(a.snapshotCSV,b.snapshotCSV);
- const d=loadCRM(a.snapshotCSV,a.targetCSV,{synthetic:true});assert.equal(d.dates.length,8);assert.equal(d.synthetic,true);
+ const d=loadCRM(a.snapshotCSV,a.targetCSV,{synthetic:true});assert.equal(d.dates.length,22);assert.equal(d.synthetic,true);
  for(let i=1;i<d.dates.length;i++)for(const r of periods(d.year))for(const scope of [{},{region:'North'},{segment:'Analytics'},{owner:'Sales rep 01'}]){
   const e=forecastBridge(d,d.dates[i-1],d.dates[i],r,scope);assert.equal(e.before+e.total,e.after);
  }

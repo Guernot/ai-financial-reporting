@@ -8,15 +8,21 @@ A portfolio project by Guernot Exantus, demonstrating how a monthly finance or r
 
 ![Synthetic year-to-date revenue and operating-profit variance preview](examples/variance-preview.png)
 
-**[Open the interactive financial reporting application](https://guernot.github.io/ai-financial-reporting/)** · **[Open the CRM & sales forecast cockpit](https://guernot.github.io/ai-financial-reporting/crm.html)** — synthetic demos, no installation required.
+**[Open the interactive financial reporting application](https://guernot.github.io/ai-financial-reporting/)** · **[Open the CRM & sales forecast cockpit](https://guernot.github.io/ai-financial-reporting/crm.html)** · **[Open Revenue Planning](https://guernot.github.io/ai-financial-reporting/planning.html)** — synthetic demos, no installation required.
 
 Import CSV or Excel (.xlsx) locally, select the reporting month, business unit and comparison scenario, configure materiality thresholds, and export the scoped report as CSV, JSON or HTML. The browser performs all calculations; imported files are not sent to a server. The executive summary and review priorities update when the scope changes. See the [web application documentation](docs/web-application.md) for input restrictions, testing and local execution, or [enable live AI review locally](docs/ai-review.md).
 
 ## CRM & sales forecasting
 
-The standalone [Revenue Operations workspace](https://guernot.github.io/ai-financial-reporting/crm.html) demonstrates point-in-time CRM snapshots, six open sales stages, closed-won/lost, opportunity probabilities, forecast categories, monthly booking targets, region/segment/rep filtering, cumulative bookings and forecast scenario comparisons. Compare any earlier snapshot to the selected one and investigate a reconciled weighted-forecast movement bridge. A seeded generator produces all fictional opportunities and targets independently of any employer data. Import validated CSV snapshot and target packs locally, download synthetic examples or export the scoped forecast.
+The standalone [Revenue Operations workspace](https://guernot.github.io/ai-financial-reporting/crm.html) demonstrates point-in-time CRM snapshots, four open sales stages (Discovery, Qualification, Proposal, Negotiation), closed-won/lost, opportunity probabilities, forecast categories, monthly booking targets, region/segment/rep filtering, cumulative bookings and forecast scenario comparisons. Compare any earlier snapshot to the selected one and investigate a reconciled weighted-forecast movement bridge. A seeded generator produces all fictional opportunities and targets independently of any employer data. Import validated CSV snapshot and target packs locally, download synthetic examples or export the scoped forecast.
 
-Bookings are intentionally kept separate from recognised P&L revenue. No ERP or CRM integration, machine-learning prediction, or live AI call is implemented for this CRM module. See the [CRM data contract and methodology](docs/crm-forecasting.md).
+Bookings are intentionally kept separate from recognised P&L revenue. See the [CRM data contract and methodology](docs/crm-forecasting.md).
+
+## Revenue planning & renewal management
+
+The [Revenue Planning cockpit](https://guernot.github.io/ai-financial-reporting/planning.html) extends the same synthetic CRM population with a fixed opening contract register, illustrative prior-year project contracts, ten dated forecast versions (FC3+9, FC6+6, FC9+3, each with F1/F2/F3, and a December latest estimate), monthly operating plan, exact-cent service and billing schedules, a version movement bridge, renewal retention/exposure, win/loss and observed stage transitions. Examine the complete schedule for any selected order, opening contract or projected opportunity and export the scoped model as JSON or monthly CSV. Twenty-two point-in-time CRM snapshots span March–December 2026.
+
+The planning module is a self-contained **synthetic accounting simulation**, not a ledger, real Salesforce configuration, financial statement or trained predictive model. It does not consume imported CRM data; the standalone FP&A and optional local AI review remain separate. Read the [revenue planning methodology and limitations](docs/revenue-planning.md).
 
 ## Business case
 

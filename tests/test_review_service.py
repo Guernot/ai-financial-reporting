@@ -134,6 +134,9 @@ class TestLocalReviewEndpoint(unittest.TestCase):
         for asset in ("crm.html", "crm-app.js?v=20261220-crm1", "crm-engine.js", "crm-demo.js", "crm.css?v=20261220-crm1"):
             self.assertEqual(self.req("GET", "/" + asset)[0], 200)
         self.assertEqual(self.req("GET", "/.env?v=20261220-crm1")[0], 404)
+        for asset in ("planning.html", "planning-app.js?v=20261220-plan1", "planning-engine.js?v=20261220-plan1", "planning.css?v=20261220-plan1", "crm-demo.js?v=20261220-plan1", "crm-engine.js?v=20261220-plan1"):
+            self.assertEqual(self.req("GET", "/" + asset)[0], 200)
+        self.assertEqual(self.req("GET", "/.env?v=20261220-plan1")[0], 404)
         for path in ("/../finance_reporting/narrative.py","/finance_reporting/narrative.py","/.env","/README.md","/package.json"):
             self.assertEqual(self.req("GET",path)[0],404)
     def test_valid_request_gated_and_returns_ids_only(self):

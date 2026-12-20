@@ -1,6 +1,6 @@
 import {formatMoney,formatPercent,percent,MAX_BYTES} from './engine.js';
-import {STAGES,LABEL,periods,loadCRM,forecastAt,forecastBridge,exportDeals,exportForecast} from './crm-engine.js';
-import {demoData} from './crm-demo.js';
+import {STAGES,LABEL,periods,loadCRM,forecastAt,forecastBridge,exportDeals,exportForecast} from './crm-engine.js?v=20261220-plan1';
+import {demoData} from './crm-demo.js?v=20261220-plan1';
 const $=id=>document.getElementById(id);
 const el=(tag,cls='',text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
 const replace=(id,...children)=>$(id).replaceChildren(...children);
