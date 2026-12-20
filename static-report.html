@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Management reporting · 2026-06</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#173047;--muted:#536578;--line:#dce5ed;
+--teal:#047b7a;--blue:#445da3;--bg:#f3f6f9;--white:#fff}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
+main{max-width:1250px;margin:auto;padding:30px 26px 44px}
+header{border-top:5px solid var(--teal);background:#fff;padding:25px 28px;
+border-radius:12px;box-shadow:0 3px 18px #1730470b}
+h1{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.1;margin:7px 0 10px}
+h2{font-size:1.25rem;margin:0 0 14px}
+p{margin:5px 0}.eyebrow{color:var(--teal);font-size:.82rem;font-weight:750;
+letter-spacing:.07em;text-transform:uppercase}
+.notice{font-size:.85rem;color:#614000;background:#fff5df;padding:8px 12px;
+border:1px solid #e2c186;border-radius:6px;display:inline-block;margin-top:10px}
+.muted,small{color:var(--muted)}small{display:block}.grid{display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
+.card,section{background:#fff;border:1px solid var(--line);border-radius:11px;
+padding:18px 20px}
+.kpi{font-size:clamp(1.15rem,2.1vw,1.65rem);font-weight:750;line-height:1.2;
+margin:7px 0 10px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.favorable{color:#08734a}.unfavorable{color:#b03439}.neutral,.not_applicable{color:#536578}
+section{margin:16px 0}.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:.86rem}
+th{background:#eaf0f6;font-weight:650;text-align:left}
+td,th{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.charts{display:grid;gap:12px}.pair{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px}
+.bar-row{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(117px,auto);
+align-items:center;gap:9px;margin:5px 0;font-size:.82rem}
+.track{background:#edf2f6;height:10px;border-radius:3px;overflow:hidden}
+.bar{height:100%;border-radius:3px}.budget{background:var(--blue)}
+.actual{background:var(--teal)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);margin:0 0 14px}
+.dot{width:11px;height:11px;border-radius:2px;display:inline-block;margin-right:6px}
+.note{border-left:3px solid var(--teal);padding:8px 14px;margin:11px 0;background:#f6f9fb}
+.note b{font-size:.91rem}.id{font:12px ui-monospace,monospace;color:var(--muted)}
+footer{color:var(--muted);font-size:.83rem;overflow-wrap:anywhere}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+main{padding:18px 14px}td,th{padding:8px}}
+@media(max-width:500px){.grid{grid-template-columns:1fr}.pair{grid-template-columns:1fr}
+.bar-row{grid-template-columns:58px minmax(50px,1fr) minmax(100px,auto)}}
+@media print{body{background:white}main{max-width:none;padding:0}
+section,.card,header{break-inside:avoid;box-shadow:none}}
+</style></head>
+<body><main>
+<header><p class="eyebrow">Financial performance · FP&amp;A</p>
+<h1>Management reporting</h1><p>2026-06 close · EUR
+ · 3 business units</p>
+<p class="notice">SYNTHETIC DEMO — fictional input data</p>
+<p class="muted">Scope: simplified operating P&amp;L. Commentary: offline_rules.</p></header>
+<div class="grid"><div class="card"><span class="muted">YTD revenue</span><div class="kpi">EUR 6,824,160.00</div><strong class="unfavorable">−EUR 345,840.00 (-4.82%)</strong><small>vs budget</small></div><div class="card"><span class="muted">YTD operating profit</span><div class="kpi">EUR 1,329,084.00</div><strong class="unfavorable">−EUR 329,316.00 (-19.86%)</strong><small>vs budget</small></div><div class="card"><span class="muted">YTD operating margin</span><div class="kpi">19.48%</div><strong class="unfavorable">-3.65 pp</strong><small>vs budget</small></div><div class="card"><span class="muted">FY estimated operating profit</span><div class="kpi">EUR 3,286,109.00</div><strong class="unfavorable">−EUR 311,491.00 (-8.66%)</strong><small>vs budget</small></div></div>
+<section><h2>Monthly revenue · YTD actual vs budget</h2>
+<div class="legend"><span><i class="dot actual"></i>Actual</span>
+<span><i class="dot budget"></i>Budget</span></div>
+<div class="charts"><div class="pair"><b>2026-01</b><div><div class="bar-row"><span>Actual</span><div class="track" aria-hidden="true"><div class="bar actual" style="width:83.556%"></div></div><span>EUR 1,052,800.00</span></div><div class="bar-row"><span>Budget</span><div class="track" aria-hidden="true"><div class="bar budget" style="width:89.683%"></div></div><span>EUR 1,130,000.00</span></div></div></div><div class="pair"><b>2026-02</b><div><div class="bar-row"><span>Actual</span><div class="track" aria-hidden="true"><div class="bar actual" style="width:88.225%"></div></div><span>EUR 1,111,640.00</span></div><div class="bar-row"><span>Budget</span><div class="track" aria-hidden="true"><div class="bar budget" style="width:91.746%"></div></div><span>EUR 1,156,000.00</span></div></div></div><div class="pair"><b>2026-03</b><div><div class="bar-row"><span>Actual</span><div class="track" aria-hidden="true"><div class="bar actual" style="width:89.267%"></div></div><span>EUR 1,124,760.00</span></div><div class="bar-row"><span>Budget</span><div class="track" aria-hidden="true"><div class="bar budget" style="width:93.810%"></div></div><span>EUR 1,182,000.00</span></div></div></div><div class="pair"><b>2026-04</b><div><div class="bar-row"><span>Actual</span><div class="track" aria-hidden="true"><div class="bar actual" style="width:90.267%"></div></div><span>EUR 1,137,360.00</span></div><div class="bar-row"><span>Budget</span><div class="track" aria-hidden="true"><div class="bar budget" style="width:95.873%"></div></div><span>EUR 1,208,000.00</span></div></div></div><div class="pair"><b>2026-05</b><div><div class="bar-row"><span>Actual</span><div class="track" aria-hidden="true"><div class="bar actual" style="width:95.143%"></div></div><span>EUR 1,198,800.00</span></div><div class="bar-row"><span>Budget</span><div class="track" aria-hidden="true"><div class="bar budget" style="width:97.937%"></div></div><span>EUR 1,234,000.00</span></div></div></div><div class="pair"><b>2026-06</b><div><div class="bar-row"><span>Actual</span><div class="track" aria-hidden="true"><div class="bar actual" style="width:95.143%"></div></div><span>EUR 1,198,800.00</span></div><div class="bar-row"><span>Budget</span><div class="track" aria-hidden="true"><div class="bar budget" style="width:100.000%"></div></div><span>EUR 1,260,000.00</span></div></div></div></div></section>
+<section><h2>Business-unit performance · YTD</h2><div class="table-wrap">
+<table><thead><tr><th>Business unit</th><th class="num">Actual revenue</th>
+<th class="num">Budget revenue</th><th class="num">Actual operating profit</th>
+<th class="num">Budget operating profit</th><th class="num">Δ profit</th></tr></thead>
+<tbody><tr><th scope="row">Consolidated</th><td class="num">EUR 6,824,160.00</td><td class="num">EUR 7,170,000.00</td><td class="num">EUR 1,329,084.00</td><td class="num">EUR 1,658,400.00</td><td class="num unfavorable">−EUR 329,316.00</td></tr><tr><th scope="row">Consumer</th><td class="num">EUR 2,838,720.00</td><td class="num">EUR 3,300,000.00</td><td class="num">EUR 276,816.00</td><td class="num">EUR 643,500.00</td><td class="num unfavorable">−EUR 366,684.00</td></tr><tr><th scope="row">Enterprise</th><td class="num">EUR 2,544,480.00</td><td class="num">EUR 2,400,000.00</td><td class="num">EUR 692,865.00</td><td class="num">EUR 589,500.00</td><td class="num favorable">+EUR 103,365.00</td></tr><tr><th scope="row">Services</th><td class="num">EUR 1,440,960.00</td><td class="num">EUR 1,470,000.00</td><td class="num">EUR 359,403.00</td><td class="num">EUR 425,400.00</td><td class="num unfavorable">−EUR 65,997.00</td></tr></tbody></table></div>
+<p class="muted">4 material unit/account flags; total profit bridge reconciles to −EUR 329,316.00.</p></section>
+<section><h2>Full-year latest estimate</h2>
+<p class="muted">Actuals through cutoff + remaining-month forecast.</p>
+<div class="table-wrap"><table><thead><tr><th>Metric</th>
+<th class="num">Latest estimate</th><th class="num">Budget</th>
+<th class="num">Variance</th></tr></thead><tbody><tr><th scope="row">Revenue</th><td class="num">EUR 15,020,460.00</td><td class="num">EUR 15,276,000.00</td><td class="num unfavorable">−EUR 255,540.00 (-1.67%)</td></tr><tr><th scope="row">Cost of goods sold</th><td class="num">EUR 8,002,861.00</td><td class="num">EUR 8,081,400.00</td><td class="num favorable">−EUR 78,539.00 (-0.97%)</td></tr><tr><th scope="row">Operating expenses</th><td class="num">EUR 3,731,490.00</td><td class="num">EUR 3,597,000.00</td><td class="num unfavorable">+EUR 134,490.00 (+3.74%)</td></tr><tr><th scope="row">Operating profit</th><td class="num">EUR 3,286,109.00</td><td class="num">EUR 3,597,600.00</td><td class="num unfavorable">−EUR 311,491.00 (-8.66%)</td></tr><tr><th scope="row">Operating margin</th><td class="num">21.88%</td><td class="num">23.55%</td><td class="num unfavorable">-1.67 pp</td></tr></tbody></table></div></section>
+<section><h2>Management review · evidence-linked commentary</h2>
+<p class="muted">Follow-ups are review questions, not established causes.
+Numbers are computed from source records, not generated by a model.</p><div class="note"><span class="id">ytd_operating_profit</span><p><b>YTD operating profit: EUR 1,329,084.00 actual versus EUR 1,658,400.00 budget; variance −EUR 329,316.00 (-19.86%) [unfavorable].</b></p><p class="muted">Follow-up: Review gross margin and operating expense movements.</p></div><div class="note"><span class="id">ytd_revenue</span><p><b>YTD revenue: EUR 6,824,160.00 actual versus EUR 7,170,000.00 budget; variance −EUR 345,840.00 (-4.82%) [unfavorable].</b></p><p class="muted">Follow-up: Reconcile volume, pricing and mix using sales detail.</p></div><div class="note"><span class="id">fy_operating_profit</span><p><b>Full-year latest estimate operating profit: EUR 3,286,109.00 versus EUR 3,597,600.00 budget; −EUR 311,491.00 (-8.66%).</b></p><p class="muted">Follow-up: Validate remaining-month forecast assumptions.</p></div><div class="note"><span class="id">driver_consumer_revenue</span><p><b>Consumer revenue contributes −EUR 461,280.00 to the YTD operating-profit variance versus budget (actual EUR 2,838,720.00; budget EUR 3,300,000.00).</b></p><p class="muted">Follow-up: Reconcile volume, pricing and mix using sales detail.</p></div><div class="note"><span class="id">driver_consumer_cogs</span><p><b>Consumer cost of goods sold contributes +EUR 153,996.00 to the YTD operating-profit variance versus budget (actual EUR 1,760,004.00; budget EUR 1,914,000.00).</b></p><p class="muted">Follow-up: Reconcile spend, timing and cost classifications.</p></div></section>
+<footer>Input rows: 378 · Source SHA-256:
+<code>572a63d32edcdd3ed75aca59701f0056d74f4b51f017c5ce1c43647cdf21c993</code><br>
+For full comparisons, review the metrics CSV and report JSON. No external resources loaded.</footer>
+</main></body></html>
