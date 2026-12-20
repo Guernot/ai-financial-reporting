@@ -17,6 +17,11 @@ from .review_service import generate_review, validate_request
 WEB_DIR = Path(__file__).resolve().parents[1] / "web"
 MAX_REQUEST = 32 * 1024
 MIMES = {
+    "/crm.html":"text/html; charset=utf-8",
+    "/crm-app.js":"text/javascript; charset=utf-8",
+    "/crm-engine.js":"text/javascript; charset=utf-8",
+    "/crm-demo.js":"text/javascript; charset=utf-8",
+    "/crm.css":"text/css; charset=utf-8",
     "/app.js":"text/javascript; charset=utf-8",
     "/engine.js":"text/javascript; charset=utf-8",
     "/xlsx.js":"text/javascript; charset=utf-8",
@@ -108,7 +113,11 @@ class ReviewHandler(BaseHTTPRequestHandler):
             content=content.replace("<title>","<meta name=\"financial-ai-local\" content=\"enabled\">\n<title>",1)
             return self._send(200,"text/html; charset=utf-8",content.encode("utf-8"))
         # Only versioned static assets may have this exact cache-busting query.
-        path = self.path.removesuffix("?v=20261220-ai1")
+        path = self.path
+        for version in ("?v=20261220-ai1", "?v=20261220-crm1"):
+            if path.endswith(version):
+                path = path.removesuffix(version)
+                break
         if path not in MIMES:
             return self._reject(404,"Not found.")
         return self._send(200,MIMES[path],(WEB_DIR/path[1:]).read_bytes())

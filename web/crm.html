@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'">
+<title>Revenue Operations | Guernot Exantus</title>
+<link rel="stylesheet" href="./styles.css?v=20261220-crm1">
+<link rel="stylesheet" href="./crm.css?v=20261220-crm1">
+<script type="module" src="./crm-app.js?v=20261220-crm1"></script>
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><div><strong>Revenue Operations</strong><span>Sales intelligence workspace</span></div></div><nav class="module-nav" aria-label="Workspace"><a href="./">FP&amp;A reporting</a><a href="./crm.html" aria-current="page">CRM &amp; forecast</a><a href="https://github.com/Guernot/ai-financial-reporting">GitHub ↗</a></nav></header>
+<div class="workspace">
+<aside class="sidebar" aria-label="Forecast settings">
+<section class="side-section"><h2>Data source</h2><div class="source-card"><span class="source-dot"></span><div><strong id="source-label">Synthetic CRM</strong><small id="source-detail">Loading history…</small></div></div>
+<label for="snap-file">Opportunity snapshots (CSV)</label><input id="snap-file" type="file" accept=".csv,text/csv">
+<label for="target-file">Monthly booking targets (CSV)</label><input id="target-file" type="file" accept=".csv,text/csv">
+<button class="primary wide" id="import-data">Import both files</button><button class="secondary wide" id="reset-demo">Reset synthetic demo</button>
+<p class="templates"><button class="link-button" id="demo-snap">Sample opportunities CSV</button> · <button class="link-button" id="demo-target">Sample targets CSV</button></p>
+<p class="privacy">● Imports are processed locally. No uploads or live CRM connection.</p><div class="message" id="import-message" role="status" hidden></div>
+</section>
+<section class="side-section"><h2>Forecast scope</h2><label for="snapshot">Snapshot date</label><select id="snapshot"></select>
+<label for="baseline">Compare with snapshot</label><select id="baseline"></select>
+<label for="horizon">Booking period</label><select id="horizon"></select>
+<label for="region">Region</label><select id="region"></select><label for="segment">Business segment</label><select id="segment"></select>
+<label for="owner">Sales rep</label><select id="owner"></select><button class="secondary wide" id="clear-filters">Clear filters</button>
+</section>
+<section class="side-section"><h2>Export current scope</h2><div class="exports"><button class="secondary" id="export-deals">Deals CSV</button><button class="secondary" id="export-report">Report JSON</button></div></section>
+</aside>
+<main id="main">
+<div class="main-heading"><div><div class="context">Commercial performance · CRM</div><h1>Sales forecast cockpit</h1><p id="context" class="muted"></p></div><div id="data-badge" class="data-badge demo">Synthetic dataset</div></div>
+<div class="message error" id="fatal" role="alert" hidden></div>
+<div id="report" hidden>
+<div class="section-note"><strong>Booking forecast</strong> · Opportunity value at commercial closing, not accounting revenue. Forecast uses point-in-time snapshots and excludes past-due or omitted open deals.</div>
+<section class="kpi-grid crm-kpis" id="kpis" aria-label="Key revenue operations indicators"></section>
+<section class="panel"><div class="section-head"><div><h2>Forecast scenarios versus target</h2><p class="subtle">Actual bookings plus eligible open opportunities</p></div><span class="offline-tag">Deterministic</span></div><div id="scenarios" class="scenario-grid"></div></section>
+<div class="two-col crm-columns"><section class="panel"><div class="section-head"><div><h2>Pipeline by stage</h2><p class="subtle">Open opportunities scheduled in the selected period</p></div></div><div id="stages" class="stage-list"></div></section>
+<section class="panel"><div class="section-head"><div><h2>Forecast history</h2><p class="subtle">Weighted outlook at each available weekly snapshot</p></div></div><div id="history" class="history"></div></section></div>
+<section class="panel"><div class="section-head"><div><h2>Forecast movement</h2><p class="subtle">Exclusive movement buckets; not inferred causes</p></div><span class="check-tag" id="bridge-check"></span></div><div id="bridge" class="movement"></div></section>
+<div class="two-col crm-columns"><section class="panel"><div class="section-head"><div><h2>Forecast categories</h2><p class="subtle">Scheduled pipeline versus forecast-eligible value</p></div></div><div id="categories" class="table-wrap"></div></section><section class="panel"><div class="section-head"><div><h2>Sales performance by rep</h2><p class="subtle">Bookings, targets and weighted outlook</p></div></div><div id="reps" class="table-wrap"></div></section></div>
+<section class="panel"><div class="section-head"><div><h2>Pipeline hygiene</h2><p class="subtle">Review flags to investigate before the forecast meeting</p></div><span class="data-badge" id="risk-count"></span></div><div id="risks" class="table-wrap"></div></section>
+<section class="panel"><div class="section-head"><div><h2>Opportunity explorer</h2><p class="subtle">All scheduled and closed opportunities in scope</p></div></div><div class="deal-filters"><label>Stage <select id="deal-stage"></select></label><label>Search account, ID or rep <input id="deal-search" type="search" placeholder="Search opportunities"></label></div><p class="subtle" id="deal-count"></p><div id="deals" class="table-wrap"></div><div class="pager"><button class="secondary" id="prev-page">Previous</button><span id="page-info"></span><button class="secondary" id="next-page">Next</button></div></section>
+<footer id="provenance"></footer>
+</div>
+</main>
+</div>
+<noscript>JavaScript is required for this local reporting application.</noscript>
+</body></html>
