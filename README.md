@@ -8,6 +8,8 @@ A portfolio project by Guernot Exantus, demonstrating how a monthly finance or r
 
 ![Synthetic year-to-date revenue and operating-profit variance preview](examples/variance-preview.png)
 
+**[View the live financial dashboard](https://guernot.github.io/ai-financial-reporting/)** — public synthetic demo, no installation required.
+
 ## Business case
 
 At month-end, a finance or commercial operations team needs to compare actual performance with budget, forecast and prior year, identify material variances, reconcile the impact on profit, and review the full-year outlook.
