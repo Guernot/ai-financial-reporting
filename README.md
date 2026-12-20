@@ -10,7 +10,7 @@ A portfolio project by Guernot Exantus, demonstrating how a monthly finance or r
 
 **[Open the interactive financial reporting application](https://guernot.github.io/ai-financial-reporting/)** — synthetic demo, no installation required.
 
-Import CSV or Excel (.xlsx) locally, select the reporting month, business unit and comparison scenario, configure materiality thresholds, and export the scoped report as CSV, JSON or HTML. The browser performs all calculations; imported files are not sent to a server. See the [web application documentation](docs/web-application.md) for input restrictions, testing and local execution.
+Import CSV or Excel (.xlsx) locally, select the reporting month, business unit and comparison scenario, configure materiality thresholds, and export the scoped report as CSV, JSON or HTML. The browser performs all calculations; imported files are not sent to a server. The executive summary and review priorities update when the scope changes. See the [web application documentation](docs/web-application.md) for input restrictions, testing and local execution, or [enable live AI review locally](docs/ai-review.md).
 
 ## Business case
 
@@ -78,6 +78,12 @@ flowchart TD
 
 ## Optional AI-assisted commentary
 
+### Interactive application
+
+The public GitHub Pages demo stays offline. The optional loopback-only Python service supports a live review of the currently selected reporting scope, with preview and explicit consent for each OpenAI request. Financial calculations stay in the browser; only selected aggregate facts are sent. The API key stays in the local server environment. [Local setup, data boundaries and verification](docs/ai-review.md).
+
+### Command-line reporting
+
 The default `offline` mode uses deterministic rules, not generative AI. The optional `openai` mode uses the OpenAI Responses API with structured output to select evidence IDs and permissible follow-up actions. The model receives a limited catalog of derived financial observations, not the original CSV. It cannot change calculations or introduce arbitrary numeric claims into the report. Invalid selections are rejected rather than published.
 
 To use the live integration, configure `OPENAI_API_KEY` securely in your local environment. Choose a supported OpenAI model that supports Structured Outputs and explicitly permit transmission of derived data:
@@ -96,6 +102,7 @@ References: [OpenAI Structured Outputs](https://platform.openai.com/docs/guides/
 
 ```bash
 python3 -m unittest discover -s tests -v
+node --test tests_web/*.test.mjs
 ```
 
 Tests cover ingestion, completeness, cutoff enforcement, scenario comparisons, exact profit reconciliation, zero denominators, materiality, invalid AI responses, offline execution, deterministic output and output hashes.

@@ -2,7 +2,7 @@
 
 Live demo: https://guernot.github.io/ai-financial-reporting/
 
-The browser UI uses an independently implemented deterministic JavaScript engine with the same management-P&L formulas as the Python engine. It runs on static GitHub Pages. No backend, third-party runtime library, analytics, cookies, local storage or API calls are used by the app. File contents are processed in memory and never submitted. The Content Security Policy disallows application network connections. Public static assets are served by GitHub Pages; downloads of public templates and navigation to the repository are ordinary site requests.
+The browser UI uses an independently implemented deterministic JavaScript engine with the same management-P&L formulas as the Python engine. It runs on static GitHub Pages. The public static mode does not use a backend, third-party runtime library, analytics, cookies, local storage or application API calls. File contents are processed in memory and never submitted as source files. The Content Security Policy disallows application network connections. Public static assets are served by GitHub Pages; downloads of public templates and navigation to the repository are ordinary site requests.
 
 ## How to use
 
@@ -21,7 +21,7 @@ The browser validates the entire dataset through the latest actual month found i
 
 Amounts must be nonnegative, with no thousands separators and no more than two decimal places. The three simplified accounts use positive expense inputs. Calculations use BigInt integer cents and exactly rounded percentages. Charts use floating-point display ratios only; exported amounts retain exact values. JSON stores monetary minor units as decimal strings to avoid JavaScript integer precision loss. CSV stores currency units with two decimals and labels the current scope and comparator. The fiscal year is calendar year. No FX, accounting-system integration, tax or statutory reporting.
 
-Commentary uses deterministic evidence-linked rules; no live generative AI is called by the public site. The separately documented Python OpenAI integration remains optional, not configured in the public webpage. No key is embedded. Imported datasets are labeled unverified, even if the user imported the public example manually.
+Commentary uses deterministic evidence-linked rules; no live generative AI is called by the public site. The optional [local AI reviewer](ai-review.md) uses a loopback-only Python service and explicit consent to send selected aggregate evidence to OpenAI. It cannot change the calculations or return unverified facts or actions. No key is embedded in the webpage. Imported datasets are labeled unverified, even if the user imported the public example manually.
 
 ## Run locally and test
 
@@ -36,7 +36,7 @@ For programmatic validation with Python 3.12 and Node.js 24:
 
 ```bash
 python3 -m unittest discover -s tests -v
-node --test tests_web/reporting.test.mjs
+node --test tests_web/*.test.mjs
 ```
 
-The web tests verify parity against the Python implementation for all available reporting months, each unit/consolidation, and all three reference scenarios (72 combinations using the demo). They also check malformed data, missing scenarios, duplicate rows, thresholds, exact arithmetic, exports, fixture fidelity and Excel ZIP integrity. Browser-specific UI and XML handling additionally require browser testing. GitHub Pages serves the published site from the dedicated `gh-pages` branch containing only the static demo assets, not Python source or private inputs. Imports are never committed automatically.
+The web tests verify parity against the Python implementation for all available reporting months, each unit/consolidation, and all three reference scenarios (72 combinations using the demo). They also check malformed data, missing scenarios, duplicate rows, thresholds, exact arithmetic, exports, fixture fidelity and Excel ZIP integrity. Review tests additionally verify consent, payload data minimization, evidence-catalog parity over the same 72 combinations, and rejection of invalid selections. Local Python tests exercise the review service and its HTTP boundary using a mocked provider. Browser-specific UI and XML handling additionally require browser testing. GitHub Pages serves the published site from the dedicated `gh-pages` branch containing only the static demo assets, not Python source or private inputs. Imports are never committed automatically.
