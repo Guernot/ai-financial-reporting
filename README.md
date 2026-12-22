@@ -1,5 +1,11 @@
 # AI Financial Reporting
 
+> **Portfolio case study** · [View the full portfolio](https://guernot.github.io/#case-finance) · [Financial dashboard](https://guernot.github.io/ai-financial-reporting/)
+>
+> **Business challenge:** Monthly FP&A and pipeline reviews  
+> **Demonstration:** Budget-to-actual reporting, CRM snapshots, revenue planning and forecast copilot.  
+> **Synthetic reference:** 378 fictional FP&A records · 22 CRM snapshots · 10 forecast versions
+
 **A reproducible FP&A reporting pipeline | Python · Data validation · Business intelligence · Optional AI-assisted management commentary**
 
 A portfolio project by Guernot Exantus, demonstrating how a monthly finance or revenue operations reporting process can be automated from structured financial inputs to a management review pack.
