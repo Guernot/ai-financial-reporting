@@ -13,10 +13,16 @@ from socket import timeout as SocketTimeout
 
 from .narrative import NarrativeError
 from .review_service import generate_review, validate_request
+from .sales_review import generate_sales_review, validate_sales
 
 WEB_DIR = Path(__file__).resolve().parents[1] / "web"
 MAX_REQUEST = 32 * 1024
 MIMES = {
+    "/copilot.html":"text/html; charset=utf-8",
+    "/copilot-engine.js":"text/javascript; charset=utf-8",
+    "/copilot-review.js":"text/javascript; charset=utf-8",
+    "/copilot-app.js":"text/javascript; charset=utf-8",
+    "/copilot.css":"text/css; charset=utf-8",
     "/planning.html":"text/html; charset=utf-8",
     "/planning-app.js":"text/javascript; charset=utf-8",
     "/planning-engine.js":"text/javascript; charset=utf-8",
@@ -111,14 +117,14 @@ class ReviewHandler(BaseHTTPRequestHandler):
             return self._json(200,{"enabled":bool(self.server.model and self.server.api_key),
                                    "model":self.server.model if self.server.api_key else None,
                                    "request_limit":self.server.max_requests})
-        if self.path in {"/","/index.html"}:
-            content=(WEB_DIR/"index.html").read_text("utf-8")
+        if self.path in {"/","/index.html","/copilot.html"}:
+            content=(WEB_DIR/("copilot.html" if self.path=="/copilot.html" else "index.html")).read_text("utf-8")
             content=content.replace("connect-src 'none'","connect-src 'self'",1)
             content=content.replace("<title>","<meta name=\"financial-ai-local\" content=\"enabled\">\n<title>",1)
             return self._send(200,"text/html; charset=utf-8",content.encode("utf-8"))
         # Only versioned static assets may have this exact cache-busting query.
         path = self.path
-        for version in ("?v=20261220-ai1", "?v=20261220-crm1", "?v=20261220-plan1"):
+        for version in ("?v=20261220-ai1", "?v=20261220-crm1", "?v=20261220-plan1", "?v=20261220-copilot1"):
             if path.endswith(version):
                 path = path.removesuffix(version)
                 break
@@ -129,7 +135,7 @@ class ReviewHandler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self._host_ok():
             return self._reject(403,"Loopback Host required.")
-        if self.path!="/api/review":
+        if self.path not in {"/api/review","/api/sales-review"}:
             return self._reject(404,"Not found.")
         if self.headers.get("Origin")!=self.server.origin or self.headers.get("X-Financial-Review")!="1" or self.headers.get("Sec-Fetch-Site","same-origin")!="same-origin":
             return self._reject(403,"Same-origin review request required.")
@@ -145,7 +151,7 @@ class ReviewHandler(BaseHTTPRequestHandler):
             body=self.rfile.read(length)
             if len(body)!=length: raise ValueError("Incomplete body.")
             payload=json.loads(body.decode("utf-8"),object_pairs_hook=unique_object)
-            validate_request(payload)
+            (validate_sales if self.path=="/api/sales-review" else validate_request)(payload)
         except (ValueError, UnicodeError, SocketTimeout, RecursionError):
             return self._reject(400,"Invalid or unconsented review request; no data sent to provider.")
         if not self.server.model or not self.server.api_key:
@@ -157,7 +163,8 @@ class ReviewHandler(BaseHTTPRequestHandler):
                 return self._reject(429,"Local session request limit reached. Restart the server to reset it.")
             self.server.attempts+=1
             try:
-                result=generate_review(payload,self.server.model,self.server.api_key,self.server.opener)
+                generate = generate_sales_review if self.path=="/api/sales-review" else generate_review
+                result=generate(payload,self.server.model,self.server.api_key,self.server.opener)
             except NarrativeError:
                 return self._reject(502,"No verified AI review returned. The offline report is unchanged.")
             except Exception:
